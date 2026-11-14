@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KIT VoiceMate | AI College Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">KIT <span>VoiceMate</span></div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#assistant">Assistant</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="about">
+    <p class="eyebrow">KNOTOPIAN INSTITUTE OF TECHNOLOGY</p>
+    <h1>Your college.<br><span>Your voice.</span></h1>
+    <p>Ask about admissions, courses and college services through an AI-powered voice assistant.</p>
+    <a class="primary" href="#assistant">Talk to us</a>
+  </section>
+
+  <section id="courses">
+    <h2>Explore KIT</h2>
+    <div id="college" class="panel">Loading college information...</div>
+    <h3>Courses</h3>
+    <div id="course-list" class="cards">Loading courses...</div>
+  </section>
+
+  <section id="assistant">
+    <h2>Talk to KIT VoiceMate</h2>
+
+    <div class="panel chatbot">
+      <p id="status">Public assistant · No login required for college information</p>
+
+      <div id="chat-messages" aria-live="polite">
+        <div class="bot-message">
+          <strong>KIT VoiceMate:</strong>
+          Hello! I'm your KIT assistant. Ask me about courses, admissions and college information.
+        </div>
+      </div>
+
+      <div class="chat-controls">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask something about KIT..."
+          maxlength="1000"
+        >
+        <button id="send-chat">Send</button>
+        <button id="mic" type="button">🎙️ Start recording</button>
+      </div>
+    </div>
+
+    <h3>Student / Teacher Login</h3>
+    <div class="panel login">
+      <input id="login-id" placeholder="Login ID (e.g. arjun)">
+      <input id="password" type="password" placeholder="Password">
+      <button id="login">Login</button>
+      <button id="logout" class="secondary">Logout</button>
+      <pre id="private-result"></pre>
+
+
+      <div id="student-dashboard" class="panel" hidden>
+          <h3>Student Dashboard</h3>
+
+          <div id="student-profile"></div>
+
+          <h3>Overall Attendance</h3>
+          <div id="student-attendance"></div>
+
+          <h3>Subject-wise Attendance</h3>
+          <div id="subject-attendance"></div>
+
+          <h3>My Subjects</h3>
+          <div id="student-subjects"></div>
+
+          <h3>My Timetable</h3>
+          <div id="student-timetable"></div>
+
+          <!-- Leave / On-Duty Request -->
+          <h3>Apply for Leave / On-Duty</h3>
+
+          <div class="panel">
+              <form id="request-form">
+
+                  <label for="request-type">Request Type</label>
+                  <select id="request-type" required>
+                      <option value="personal_leave">Personal Leave</option>
+                      <option value="medical_leave">Medical Leave</option>
+                      <option value="on_duty">On-Duty</option>
+                  </select>
+
+                  <label for="from-date">From Date</label>
+                  <input type="date" id="from-date" required>
+
+                  <label for="to-date">To Date</label>
+                  <input type="date" id="to-date" required>
+
+                  <div id="event-field" hidden>
+                      <label for="event-name">Event Name</label>
+                      <input type="text" id="event-name"
+                            placeholder="Enter event name">
+                  </div>
+
+                  <label for="request-reason">Reason</label>
+                  <textarea id="request-reason"
+                            placeholder="Enter your reason"
+                            required></textarea>
+
+                  <button type="submit">Submit Request</button>
+
+                  <p id="request-message"></p>
+              </form>
+          </div>
+          <h3>My Request History</h3>
+          <div id="student-requests">
+              Loading request history...
+          </div>
+      </div>
+
+      <div id="teacher-dashboard" class="panel" hidden>
+          <h3>Teacher Dashboard</h3>
+          <h4>Pending Student Requests</h4>
+
+          <div id="teacher-requests">
+              Loading requests...
+          </div>
+      </div>
+
+
+
+
+    </div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
