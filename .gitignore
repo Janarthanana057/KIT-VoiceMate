@@ -1,7 +1,8 @@
 .env
-.venv/
+.env.*
+!.env.example
 __pycache__/
 *.py[cod]
-*.db
+.venv/
+venv/
 .pytest_cache/
-openapi.json
