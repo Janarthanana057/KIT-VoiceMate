@@ -1,3 +1,4 @@
+from app.config import SESSION_COOKIE_SECURE
 from uuid import uuid4
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile, File
 from fastapi.responses import FileResponse
@@ -56,18 +57,32 @@ async def courses():
         return await kit().courses()
     except CollegeAPIError as e:
         call_error(e)
-
 @app.post("/api/login")
 async def login(body: LoginBody, response: Response):
     try:
         result = await kit().login(body.login_id, body.password)
     except CollegeAPIError as e:
         call_error(e)
+
     sid = uuid4().hex
-    sessions[sid] = {"token": result["access_token"], "user": result["user"]}
-    response.set_cookie("kit_session", sid, httponly=True, samesite="lax",
-                        secure=False, max_age=8 * 60 * 60)
-    return {"user": result["user"], "message": "Login successful"}
+    sessions[sid] = {
+        "token": result["access_token"],
+        "user": result["user"]
+    }
+
+    response.set_cookie(
+        key="kit_session",
+        value=sid,
+        httponly=True,
+        samesite="lax",
+        secure=SESSION_COOKIE_SECURE,
+        max_age=8 * 60 * 60
+    )
+
+    return {
+        "user": result["user"],
+        "message": "Login successful"
+    }
 
 @app.post("/api/logout")
 async def logout(request: Request, response: Response):
